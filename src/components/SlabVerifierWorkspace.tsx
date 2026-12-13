@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import {
   Camera,
   Upload,
@@ -44,7 +43,6 @@ interface SlabVerifierWorkspaceProps {
 }
 
 export function SlabVerifierWorkspace({ user }: SlabVerifierWorkspaceProps) {
-  const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const officialFileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -455,8 +453,7 @@ export function SlabVerifierWorkspace({ user }: SlabVerifierWorkspaceProps) {
 
   async function handleSignOut() {
     await authClient.signOut();
-    router.push("/auth/sign-in");
-    router.refresh();
+    window.location.href = "/auth/sign-in";
   }
 
   return (
